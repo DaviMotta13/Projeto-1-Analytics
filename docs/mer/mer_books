@@ -1,1 +1,34 @@
+Table moradores {
+  id int [pk, increment]
+  nome varchar
+  endereco varchar
+  telefone varchar
+}
 
+Table livros {
+  codigo_identificacao varchar [pk, increment]
+  titulo varchar
+  autor varchar
+  ano_publicacao int
+}
+
+Table emprestimos {
+  id int [pk, increment]
+  morador_id int
+  livro_id int
+  data_emprestimo date
+  data_prevista_devolucao date
+  data_devolucao date
+}
+
+table exemplar{
+  id_exemplar int [pk, increment]
+  codigo_identificacao varchar
+  numero_exemplares int
+}
+
+Ref: moradores.id < emprestimos.morador_id
+Ref: livros.codigo_identificacao < exemplar.codigo_identificacao
+
+
+Ref: "exemplar"."codigo_identificacao" < "emprestimos"."livro_id"
